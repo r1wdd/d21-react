@@ -56,11 +56,16 @@ var BAHAN = ["cabai","tomat","jeruk","daun","bawang","lawang"];
 function bahanSVG(nama,size,style,blur){
   return '<svg class="float'+(blur?" blur":"")+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="'+style+'" aria-hidden="true"><use href="#svg-'+nama+'"/></svg>';
 }
+/* Bingkai lingkaran krem dari SVG rahmat untuk tiap foto menu;
+   ukuran/tebal stroke diatur CSS .menu-frame per ukuran foto. */
+function menuFrameSVG(){
+  return '<svg class="menu-frame-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21.5"/></svg>';
+}
 
 /* ----- Mega menu ----- */
 document.getElementById("megaGrid").innerHTML = KATEGORI.map(function(k){
   return '<a class="mega-card" href="#'+k.id+'" style="background:'+k.warna+'">'+
-    '<img src="assets/menu/'+k.menu[0].img+'.jpg" alt="" loading="lazy">'+
+    '<span class="mega-thumb menu-frame"><img src="assets/menu/'+k.menu[0].img+'.jpg" alt="" loading="lazy">'+menuFrameSVG()+'</span>'+
     '<span class="cond">'+k.nama+'</span><small>'+k.menu.length+' menu pilihan</small></a>';
 }).join("");
 
@@ -179,7 +184,7 @@ KATEGORI.forEach(function(k,ki){
     return '<button class="tab wobbly" role="tab" id="tab-'+k.id+'-'+mi+'" aria-selected="'+(mi===0)+'" '+
       'aria-controls="panel-'+k.id+'" tabindex="'+(mi===0?0:-1)+'" data-i="'+mi+'" '+
       'aria-label="Lihat menu '+m.nama+'">'+
-      '<img src="assets/menu/'+m.img+'.jpg" alt="" loading="lazy"><span><b>'+m.nama+'</b><small>'+m.tag+'</small></span></button>';
+      '<span class="tab-thumb menu-frame"><img src="assets/menu/'+m.img+'.jpg" alt="" loading="lazy">'+menuFrameSVG()+'</span><span><b>'+m.nama+'</b><small>'+m.tag+'</small></span></button>';
   }).join("");
   sec.innerHTML=
     (ki===0?"":'<div class="robek" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="robek-shadow"/><path class="robek-path" fill="'+k.warna+'"/></svg></div>')+
@@ -192,7 +197,7 @@ KATEGORI.forEach(function(k,ki){
         bahanSVG(BAHAN[(ki+2)%6],66,"right:5%;top:20%;animation-duration:5.2s;animation-delay:.5s",true)+
         bahanSVG(BAHAN[(ki+4)%6],74,"right:10%;bottom:4%;animation-duration:4.8s;animation-delay:.9s")+
         bahanSVG(BAHAN[(ki+1)%6],56,"left:11%;bottom:10%;animation-duration:5.6s",true)+
-        '<div class="plate-wrap"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy"></div>'+
+        '<div class="plate-wrap menu-frame"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
       '</div>'+
       '<p class="nama-script script"></p><p class="desc"></p>'+
       '<div class="order-row" role="group" aria-label="Pesan '+k.nama+' lewat kanal order">'+

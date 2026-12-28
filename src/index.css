@@ -26,6 +26,20 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 .reveal{opacity:0;transform:translateY(calc(34px*var(--amp)));transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1)}
 .reveal.in{opacity:1;transform:none}
 
+/* Bingkai lingkaran krem dari SVG rahmat (viewBox 48, r 21.5,
+   stroke #d6c8a4) untuk tiap foto menu. SVG dibuat 112% dari
+   kotak foto supaya garis lingkarannya pas di tepi foto
+   (diameter lingkaran 43/48 x 112% = ±100% foto), jadi ukurannya
+   selalu proporsional mengikuti foto di mobile maupun desktop.
+   Tebal stroke diatur per ukuran foto lewat --frame-stroke
+   (satuan viewBox): foto besar ±3-4,5px, foto tab kecil
+   ±1,3-1,8px, tidak menutupi isi foto. */
+.menu-frame{position:relative;flex:none;--frame-stroke:.42}
+.menu-frame>.menu-frame-svg{position:absolute;left:50%;top:50%;width:112%;height:112%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}
+.menu-frame-svg circle{fill:none;stroke:#d6c8a4;stroke-width:var(--frame-stroke);
+  stroke-linecap:round;stroke-linejoin:round}
+
 /* ---------- Header ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:60;color:var(--cream);transition:transform .4s ease,background .4s}
 header.scrolled{background:rgba(18,41,26,.92);backdrop-filter:blur(8px)}
@@ -60,8 +74,10 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .mega-card{border-radius:34px 26px 38px 24px/28px 36px 24px 34px;padding:1.1rem 1rem 1.2rem;text-align:center;
   text-decoration:none;color:#fff;box-shadow:0 16px 30px rgba(0,0,0,.3);transition:transform .3s}
 .mega-card:hover{transform:translateY(-6px) rotate(-1deg)}
-.mega-card img{width:118px;height:118px;object-fit:cover;border-radius:50%;margin:0 auto .6rem;
-  box-shadow:0 12px 22px rgba(0,0,0,.35);animation:bob 3.6s ease-in-out infinite}
+.mega-thumb{display:block;width:118px;height:118px;margin:0 auto .6rem;--frame-stroke:.9;
+  animation:bob 3.6s ease-in-out infinite}
+.mega-card img{width:100%;height:100%;object-fit:cover;border-radius:50%;
+  box-shadow:0 12px 22px rgba(0,0,0,.35)}
 .mega-card .cond{font-size:1.45rem;font-weight:800;letter-spacing:.03em;display:block;line-height:1}
 .mega-card small{font-weight:800;opacity:.92}
 
@@ -254,7 +270,8 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 @media(min-width:900px){.tabs{justify-content:center;overflow:visible;flex-wrap:wrap}}
 .tab{flex:none;display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.32);color:#fff;border:0;
   padding:.5rem 1.4rem .5rem .5rem;text-align:left;min-height:68px;transition:background .3s,transform .3s}
-.tab img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.tab-thumb{display:block;width:56px;height:56px;--frame-stroke:1.35}
+.tab img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 8px 16px rgba(0,0,0,.3)}
 .tab b{font-size:1.05rem;line-height:1.1;display:block}
 .tab small{font-weight:800;opacity:.9}
 .tab[aria-selected="true"]{background:var(--ink);transform:rotate(-1.2deg) scale(1.04)}
@@ -462,7 +479,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 @media(max-width:899px){
   .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible;width:100%;padding:.3rem 0 .6rem;gap:.7rem}
   .tab{min-height:62px;padding:.45rem .7rem .45rem .45rem}
-  .tab img{width:48px;height:48px;flex:none}
+  .tab-thumb{width:48px;height:48px}
   .tab b{font-size:.95rem}
   /* Ruang di bawah baris tombol order: padding bawah 96.6px di
      mobile (81.6px sebelumnya + 15px tambahan). Isi panel mobile
@@ -500,7 +517,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
   .hero-stage{min-height:0;margin-top:1rem}
   .badge-putar{width:104px;height:104px;top:-6%}
   .mega-grid{grid-template-columns:1fr 1fr}
-  .mega-card img{width:84px;height:84px}
+  .mega-thumb{width:84px;height:84px}
   .k-grid{grid-template-columns:1fr}
   /* Kolase mobile: grid asimetris — foto jangkar lebar di atas,
      empat square 2 kolom di bawahnya, miring dan offset bergantian
@@ -545,7 +562,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
   .kat .sub{margin:.25rem 0 .5rem}
   .tabs{padding:.2rem .4rem .45rem;gap:.5rem}
   .tab{min-height:54px;padding:.35rem .8rem .35rem .35rem}
-  .tab img{width:42px;height:42px}
+  .tab-thumb{width:42px;height:42px}
   .kat .nama-script{font-size:1.9rem;margin-top:.45rem}
   .kat .desc{font-size:.95rem;margin-bottom:.6rem}
 }

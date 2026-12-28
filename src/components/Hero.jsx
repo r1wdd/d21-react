@@ -14,7 +14,7 @@ export default function Hero() {
       </div>
       <div className="hero-stage" id="heroStage">
         <div className="plate-ring" aria-hidden="true"></div>
-        <div className="hero-plate-wrap"><img className="hero-plate" id="heroPlate" src="assets/menu/ayamgp.jpg" alt="Nasi Ayam Geprek Dapur21" /></div>
+        <div className="hero-plate-wrap menu-frame"><img className="hero-plate" id="heroPlate" src="assets/menu/ayamgp.jpg" alt="Nasi Ayam Geprek Dapur21" /><svg className="menu-frame-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21.5" /></svg></div>
         <div className="hero-label wobbly"><small id="heroLabelSmall">Favorit No. 1</small><span className="script" id="heroLabel">Nasi Ayam Geprek</span></div>
         <div className="badge-putar" aria-hidden="true">
           <svg viewBox="0 0 132 132"><defs><path id="lingkar1" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
