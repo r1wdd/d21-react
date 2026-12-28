@@ -299,7 +299,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .stage .plate.swap{opacity:0;transform:scale(.90);transition-duration:.24s;transition-timing-function:ease-in}
 .stage .float{z-index:1}
 /* Floating tambahan panel kategori: ukuran desktop dari --fs
-   (46–64px), mobile dikecilkan ×0,58 (≈27–37px) mengikuti stage
+   (53–74px), mobile dikecilkan ×0,58 (≈31–43px) mengikuti stage
    yang lebih sempit; animasi bob sama, reduced-motion dilembutkan
    lewat --amp seperti floating lain. */
 .stage .kat-float{width:var(--fs);height:var(--fs)}

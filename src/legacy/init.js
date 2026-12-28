@@ -210,11 +210,11 @@ KATEGORI.forEach(function(k,ki){
            elemen (digeser lagi per panel lewat ki) supaya gerakan
            tidak serempak dan langsung terasa melayang sejak panel
            terlihat; ritmenya selaras floating hero (4,2–5,8 detik) */
-        katFloatSVG(BAHAN[(ki+3)%6],52,"left:17%;top:3%;animation-duration:5.1s;animation-delay:-"+(1.3+ki*0.6).toFixed(1)+"s",true)+
-        katFloatSVG(BAHAN[(ki+5)%6],60,"right:17%;top:2%;animation-duration:4.3s;animation-delay:-"+(0.4+ki*0.9).toFixed(1)+"s")+
-        katFloatSVG(BAHAN[(ki+1)%6],64,"left:1.5%;bottom:36%;animation-duration:5.7s;animation-delay:-"+(2.6+ki*0.4).toFixed(1)+"s")+
-        katFloatSVG(BAHAN[(ki+4)%6],56,"right:1.5%;bottom:42%;animation-duration:4.7s;animation-delay:-"+(1.9+ki*1.1).toFixed(1)+"s",true)+
-        katFloatSVG(BAHAN[ki%6],46,"left:27%;bottom:1%;animation-duration:6.1s;animation-delay:-"+(3.4+ki*0.7).toFixed(1)+"s")+
+        katFloatSVG(BAHAN[(ki+3)%6],60,"left:17%;top:3%;animation-duration:5.1s;animation-delay:-"+(1.3+ki*0.6).toFixed(1)+"s",true)+
+        katFloatSVG(BAHAN[(ki+5)%6],69,"right:17%;top:2%;animation-duration:4.3s;animation-delay:-"+(0.4+ki*0.9).toFixed(1)+"s")+
+        katFloatSVG(BAHAN[(ki+1)%6],74,"left:1.5%;bottom:36%;animation-duration:5.7s;animation-delay:-"+(2.6+ki*0.4).toFixed(1)+"s")+
+        katFloatSVG(BAHAN[(ki+4)%6],64,"right:1.5%;bottom:42%;animation-duration:4.7s;animation-delay:-"+(1.9+ki*1.1).toFixed(1)+"s",true)+
+        katFloatSVG(BAHAN[ki%6],53,"left:27%;bottom:1%;animation-duration:6.1s;animation-delay:-"+(3.4+ki*0.7).toFixed(1)+"s")+
         '<div class="plate-wrap menu-frame"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
       '</div>'+
       '<p class="nama-script script"></p><p class="desc"></p>'+
