@@ -56,6 +56,12 @@ var BAHAN = ["cabai","tomat","jeruk","daun","bawang","lawang"];
 function bahanSVG(nama,size,style,blur){
   return '<svg class="float'+(blur?" blur":"")+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="'+style+'" aria-hidden="true"><use href="#svg-'+nama+'"/></svg>';
 }
+/* Floating tambahan panel kategori: ukuran desktop lewat --fs,
+   CSS .kat-float mengecilkannya di mobile (×0,58) supaya tidak
+   menutupi piring/teks di layar sempit. */
+function katFloatSVG(nama,size,style,blur){
+  return '<svg class="float kat-float'+(blur?" blur":"")+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="--fs:'+size+'px;'+style+'" aria-hidden="true"><use href="#svg-'+nama+'"/></svg>';
+}
 /* Bingkai lingkaran krem dari SVG rahmat untuk tiap foto menu;
    ukuran/tebal stroke diatur CSS .menu-frame per ukuran foto. */
 function menuFrameSVG(){
@@ -197,6 +203,14 @@ KATEGORI.forEach(function(k,ki){
         bahanSVG(BAHAN[(ki+2)%6],66,"right:5%;top:20%;animation-duration:5.2s;animation-delay:.5s",true)+
         bahanSVG(BAHAN[(ki+4)%6],74,"right:10%;bottom:4%;animation-duration:4.8s;animation-delay:.9s")+
         bahanSVG(BAHAN[(ki+1)%6],56,"left:11%;bottom:10%;animation-duration:5.6s",true)+
+        /* 5 floating tambahan mengelilingi piring, di belakang
+           piring (z-index .stage .float) dan tetap di dalam kotak
+           stage supaya tidak menutupi tab/nama/deskripsi/tombol */
+        katFloatSVG(BAHAN[(ki+3)%6],52,"left:17%;top:3%;animation-duration:5s",true)+
+        katFloatSVG(BAHAN[(ki+5)%6],60,"right:17%;top:2%;animation-duration:4.6s;animation-delay:.4s")+
+        katFloatSVG(BAHAN[(ki+1)%6],64,"left:1.5%;bottom:36%;animation-duration:5.4s;animation-delay:.7s")+
+        katFloatSVG(BAHAN[(ki+4)%6],56,"right:1.5%;bottom:42%;animation-duration:4.9s;animation-delay:.2s",true)+
+        katFloatSVG(BAHAN[ki%6],46,"left:27%;bottom:1%;animation-duration:5.8s;animation-delay:1s")+
         '<div class="plate-wrap menu-frame"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
       '</div>'+
       '<p class="nama-script script"></p><p class="desc"></p>'+
