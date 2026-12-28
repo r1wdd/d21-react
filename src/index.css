@@ -211,7 +211,12 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 #kategori{position:relative}
 #kategori::after{content:"";display:block;height:100vh;height:100svh}
 .kat{position:sticky;top:0;height:100vh;height:100svh;color:#fff;overflow:hidden;
-  display:flex;flex-direction:column;background:var(--kat-warna,#fff)}
+  display:flex;flex-direction:column;background:var(--kat-warna,#fff);
+  /* Isi celah di bawah panel dengan warna panel sendiri: di mobile
+     viewport terlihat bisa lebih tinggi dari 100svh saat chrome
+     browser menyusut, dan tanpa ini latar putih body muncul sebagai
+     pita lurus di atas sobekan panel berikutnya. */
+  box-shadow:0 120px 0 var(--kat-warna,#fff)}
 .kat-robek{top:calc(-1*var(--robek-h));
   height:calc(100vh + var(--robek-h));height:calc(100svh + var(--robek-h));
   background:linear-gradient(to bottom,transparent 0,
