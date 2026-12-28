@@ -459,6 +459,12 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .k-card h3{margin:0 0 .8rem;font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em}
 .k-card p{margin:0 0 1.2rem;font-weight:700;line-height:1.6;color:#dfe8d8}
 .k-card .jam{font-size:1.6rem;font-weight:900;color:#fff}
+.jam-head{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 .8rem}
+.jam-head h3{margin:0}
+.open-status{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:.32rem .75rem;font-weight:900;font-size:.9rem;line-height:1;color:#fff}
+.open-status .dot{width:11px;height:11px;border-radius:50%;background:#7ee787;box-shadow:0 0 0 0 rgba(126,231,135,.6);animation:pulse 2s infinite}
+.open-status.tutup .dot{background:#ff7b72;animation:none}
 .wa-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:#25d366;color:#0b2e1a;
   font-weight:900;text-decoration:none;padding:.85rem .5rem;min-height:52px;font-size:1rem;transition:transform .25s}

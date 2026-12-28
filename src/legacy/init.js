@@ -96,10 +96,20 @@ addEventListener("scroll",function(){
 
 /* ----- Status buka/tutup (Asia/Jakarta) ----- */
 (function(){
-  var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
-  var buka = jam >= 7 && jam < 17;
-  document.getElementById("statusText").textContent = (buka?"Buka":"Tutup") + " · Ahad – Sabtu";
-  document.getElementById("statusPill").classList.toggle("tutup",!buka);
+  function perbaruiStatus(){
+    var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
+    var buka = jam >= 7 && jam < 17;
+    document.getElementById("statusText").textContent = (buka?"Buka":"Tutup") + " · Ahad – Sabtu";
+    document.getElementById("statusPill").classList.toggle("tutup",!buka);
+    var contactStatus = document.getElementById("contactStatus");
+    var contactStatusText = document.getElementById("contactStatusText");
+    if(contactStatus && contactStatusText){
+      contactStatusText.textContent = buka ? "Buka" : "Tutup";
+      contactStatus.classList.toggle("tutup",!buka);
+    }
+  }
+  perbaruiStatus();
+  setInterval(perbaruiStatus,60000);
 })();
 
 /* ----- Hero autoplay ----- */

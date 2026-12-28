@@ -13,7 +13,10 @@ export default function Kontak() {
           <p>Sukaati, Bandung</p>
         </article>
         <article className="k-card">
-          <h3 className="cond">Jam Buka</h3>
+          <div className="jam-head">
+            <h3 className="cond">Jam Buka</h3>
+            <span className="open-status" id="contactStatus"><span className="dot" aria-hidden="true"></span><span id="contactStatusText">Buka</span></span>
+          </div>
           <p>Ahad – Sabtu</p>
           <p className="jam">07:00 – 17:00 WIB</p>
         </article>
