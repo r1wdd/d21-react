@@ -386,15 +386,15 @@ katUpdate();
 
 /* ----- Badge klaim ----- */
 var klaim=[
- {s:"rumahan",t:"Masakan Rumahan",c:"#e8501e"},
- {s:"segar",t:"Sambal Segar",c:"#5da244"},
- {s:"box",t:"Paket Nasi Box",c:"#7c4dbd"},
- {s:"tumpeng",t:"Tumpeng Spesial",c:"#c77400"},
- {s:"antar",t:"Pesan Antar",c:"#1b998b"}
+ {t:"Masakan Rumahan",c:"#e8501e"},
+ {t:"Sambal Segar",c:"#5da244"},
+ {t:"Paket Nasi Box",c:"#7c4dbd"},
+ {t:"Tumpeng Spesial",c:"#c77400"},
+ {t:"Pesan Antar",c:"#1b998b"}
 ];
 document.getElementById("badges").innerHTML=klaim.map(function(b,i){
   return '<div class="claim reveal" style="background:'+b.c+';transition-delay:'+(i*0.12)+'s;transform:rotate('+(i%2?2.5:-2.5)+'deg)">'+
-    '<span><span class="script">'+b.s+'</span>'+b.t+'</span></div>';
+    '<span>'+b.t+'</span></div>';
 }).join("");
 
 /* ----- Gallery tumpukan kartu: 25 foto sage, urut nomor gallery.

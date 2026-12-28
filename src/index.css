@@ -356,7 +356,6 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .badges{display:flex;flex-wrap:wrap;gap:1rem;margin:2.4rem 0 3rem}
 .claim{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:1rem;
   color:#fff;font-weight:900;line-height:1.15;box-shadow:0 16px 28px rgba(0,0,0,.2)}
-.claim .script{font-size:1.7rem;display:block;line-height:1}
 /* Kolase 5 foto square ala MyFrida: tiap foto persegi 1:1 dengan
    radius organik asimetris (blob-square, bukan kotak kaku dan
    bukan lingkaran), bayangan offset solid berwarna palet kategori,
