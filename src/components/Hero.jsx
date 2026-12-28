@@ -5,7 +5,7 @@ export default function Hero() {
     <div className="wrap hero-grid">
       <div>
         <h1><span className="cond">Warung<br />Dapur21</span><span className="script">hidangan rumah</span></h1>
-        <p className="tag">Hidangan Rumah dengan Kebahagiaan — masakan rumahan segar dari Sukaati, Bandung, dimasak hangat setiap pagi.</p>
+        <p className="tag">Hidangan Rumah dengan Kebahagiaan — masakan rumahan segar dari Sukaati, Bandung, dimasak hangat dadakan.</p>
         <div className="hero-cta">
           <a className="btn btn-putih wobbly" href="#menu-ayam">Lihat Menu <span aria-hidden="true">›</span></a>
           <span className="status wobbly" id="statusPill"><span className="dot" aria-hidden="true"></span><span id="statusText">Buka · Ahad – Sabtu</span></span>
