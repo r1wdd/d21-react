@@ -60,12 +60,12 @@ nav>a:hover,nav>button:hover{color:var(--lime)}
    Posisi absolut di dalam padding tombol, layout tidak bergeser;
    kontras di header transparan maupun berlatar gelap. */
 @media(min-width:821px){
-  nav>a,nav>button{position:relative}
-  nav>a::after,nav>button::after{content:"";position:absolute;left:.3rem;right:.3rem;bottom:.32rem;
+  header nav>a,header nav>button{position:relative}
+  header nav>a::after,header nav>button::after{content:"";position:absolute;left:.3rem;right:.3rem;bottom:.32rem;
     height:3px;border-radius:99px;background:var(--lime);transform:scaleX(0);transform-origin:left center;
     transition:transform .3s ease;pointer-events:none}
-  nav>a:hover::after,nav>button:hover::after,
-  nav>a:focus-visible::after,nav>button:focus-visible::after{transform:scaleX(1)}
+  header nav>a:hover::after,header nav>button:hover::after,
+  header nav>a:focus-visible::after,header nav>button:focus-visible::after{transform:scaleX(1)}
 }
 .mega{position:absolute;left:0;right:0;top:100%;padding:.4rem 0 1.4rem;opacity:0;visibility:hidden;pointer-events:none;
   transform:translateY(calc(-12px*var(--amp)));transition:opacity .3s,transform .3s}
