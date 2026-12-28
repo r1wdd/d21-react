@@ -59,8 +59,8 @@ function bahanSVG(nama,size,style,blur){
 /* Floating tambahan panel kategori: ukuran desktop lewat --fs,
    CSS .kat-float mengecilkannya di mobile (×0,58) supaya tidak
    menutupi piring/teks di layar sempit. */
-function katFloatSVG(nama,size,style,blur){
-  return '<svg class="float kat-float'+(blur?" blur":"")+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="--fs:'+size+'px;'+style+'" aria-hidden="true"><use href="#svg-'+nama+'"/></svg>';
+function katFloatSVG(nama,size,style,blur,kelas){
+  return '<svg class="float kat-float '+(kelas||"")+(blur?" blur":"")+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" style="--fs:'+size+'px;'+style+'" aria-hidden="true"><use href="#svg-'+nama+'"/></svg>';
 }
 /* Bingkai lingkaran krem dari SVG rahmat untuk tiap foto menu;
    ukuran/tebal stroke diatur CSS .menu-frame per ukuran foto. */
@@ -210,11 +210,11 @@ KATEGORI.forEach(function(k,ki){
            elemen (digeser lagi per panel lewat ki) supaya gerakan
            tidak serempak dan langsung terasa melayang sejak panel
            terlihat; ritmenya selaras floating hero (4,2–5,8 detik) */
-        katFloatSVG(BAHAN[(ki+3)%6],60,"left:17%;top:3%;animation-duration:5.1s;animation-delay:-"+(1.3+ki*0.6).toFixed(1)+"s",true)+
-        katFloatSVG(BAHAN[(ki+5)%6],69,"right:17%;top:2%;animation-duration:4.3s;animation-delay:-"+(0.4+ki*0.9).toFixed(1)+"s")+
-        katFloatSVG(BAHAN[(ki+1)%6],74,"left:1.5%;bottom:36%;animation-duration:5.7s;animation-delay:-"+(2.6+ki*0.4).toFixed(1)+"s")+
-        katFloatSVG(BAHAN[(ki+4)%6],64,"right:1.5%;bottom:42%;animation-duration:4.7s;animation-delay:-"+(1.9+ki*1.1).toFixed(1)+"s",true)+
-        katFloatSVG(BAHAN[ki%6],53,"left:27%;bottom:1%;animation-duration:6.1s;animation-delay:-"+(3.4+ki*0.7).toFixed(1)+"s")+
+        katFloatSVG(BAHAN[(ki+3)%6],69,"left:17%;top:3%;animation-duration:5.1s;animation-delay:-"+(1.3+ki*0.6).toFixed(1)+"s",true,"kf1")+
+        katFloatSVG(BAHAN[(ki+5)%6],79,"right:17%;top:2%;animation-duration:4.3s;animation-delay:-"+(0.4+ki*0.9).toFixed(1)+"s",false,"kf2")+
+        katFloatSVG(BAHAN[(ki+1)%6],85,"left:1.5%;bottom:36%;animation-duration:5.7s;animation-delay:-"+(2.6+ki*0.4).toFixed(1)+"s",false,"kf3")+
+        katFloatSVG(BAHAN[(ki+4)%6],74,"right:1.5%;bottom:42%;animation-duration:4.7s;animation-delay:-"+(1.9+ki*1.1).toFixed(1)+"s",true,"kf4")+
+        katFloatSVG(BAHAN[ki%6],61,"left:27%;bottom:1%;animation-duration:6.1s;animation-delay:-"+(3.4+ki*0.7).toFixed(1)+"s",false,"kf5")+
         '<div class="plate-wrap menu-frame"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
       '</div>'+
       '<p class="nama-script script"></p><p class="desc"></p>'+

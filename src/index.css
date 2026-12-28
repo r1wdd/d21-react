@@ -299,10 +299,19 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .stage .plate.swap{opacity:0;transform:scale(.90);transition-duration:.24s;transition-timing-function:ease-in}
 .stage .float{z-index:1}
 /* Floating tambahan panel kategori: ukuran desktop dari --fs
-   (53–74px), mobile dikecilkan ×0,58 (≈31–43px) mengikuti stage
+   (61–85px), mobile dikecilkan ×0,58 (≈35–49px) mengikuti stage
    yang lebih sempit; animasi bob sama, reduced-motion dilembutkan
-   lewat --amp seperti floating lain. */
+   lewat --amp seperti floating lain. Khusus desktop, posisi
+   horizontalnya digeser 30% lebih dekat ke tengah piring
+   (mis. left 17% → 26,9%); posisi mobile tetap seperti semula. */
 .stage .kat-float{width:var(--fs);height:var(--fs)}
+@media(min-width:900px){
+  .stage .kat-float.kf1{left:26.9%!important}
+  .stage .kat-float.kf2{right:26.9%!important}
+  .stage .kat-float.kf3{left:16.1%!important}
+  .stage .kat-float.kf4{right:16.1%!important}
+  .stage .kat-float.kf5{left:33.9%!important}
+}
 @media(max-width:899px){.stage .kat-float{width:calc(var(--fs)*.58);height:calc(var(--fs)*.58)}}
 .kat .nama-script{font-size:min(clamp(2.2rem,5vw,3.4rem),7svh);line-height:1;margin:.9rem 0 .15rem;text-shadow:0 4px 0 rgba(0,0,0,.14)}
 .kat .desc{font-size:1.05rem;font-weight:700;line-height:1.5;max-width:52ch;margin:0 auto .9rem;text-shadow:0 1px 8px rgba(0,0,0,.18)}
