@@ -485,6 +485,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:#25d366;color:#0b2e1a;
   font-weight:900;text-decoration:none;padding:.85rem .5rem;min-height:52px;font-size:1rem;transition:transform .25s}
 .wa-btn:hover{transform:rotate(-1.2deg) scale(1.03)}
+.wa-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 .sosmed{display:flex;align-items:center;gap:1.2rem;margin:3rem 0 1.6rem;flex-wrap:wrap}
 .sosmed h3{margin:0;font-size:1.5rem;text-transform:uppercase}
 .sosmed a{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;
