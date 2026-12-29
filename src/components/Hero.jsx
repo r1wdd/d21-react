@@ -11,7 +11,6 @@ export default function Hero() {
           <a className="btn btn-wa wobbly" id="heroWaOrder" href="https://wa.me/6282118634634?text=Halo%20Dapur21%2C%20saya%20ingin%20pesan" target="_blank" rel="noopener"><img src="assets/icons/wa.png" alt="" aria-hidden="true" /><span className="pesan-label"><b>Pesan</b><small className="pesan-menu">Nasi Ayam Geprek</small></span></a>
           <span className="status wobbly" id="statusPill"><span className="dot" aria-hidden="true"></span><span id="statusText">Buka · Ahad – Sabtu</span></span>
         </div>
-        <p className="wa-preview hero-wa-preview" id="heroWaPreview" aria-hidden="true">Halo Dapur21, saya ingin pesan Nasi Ayam Geprek</p>
         <div className="hero-dots" id="heroDots" role="group" aria-label="Pilih menu unggulan"></div>
       </div>
       <div className="hero-stage" id="heroStage">

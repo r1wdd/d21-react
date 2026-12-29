@@ -339,15 +339,10 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .order-btn.kanal:hover{background:#e1f5a9}
 .order-btn:hover{transform:rotate(-1.2deg) scale(1.03)}
 /* Label tombol WA dua baris ala tab menu: "Pesan" besar, nama
-   menu kecil di bawahnya seperti sub-text tab. Pratinjau teks
-   pesan WA berupa bubble di bawah baris tombol order. */
+   menu kecil di bawahnya seperti sub-text tab. */
 .pesan-label{text-align:left;line-height:1.1}
 .pesan-label b{display:block;font-size:1.05rem}
 .pesan-label small{display:block;font-size:.78rem;font-weight:800;opacity:.75}
-.wa-preview{flex:none;margin:.65rem auto 0;background:rgba(255,255,255,.92);color:var(--ink);
-  font-weight:700;font-size:.85rem;line-height:1.35;padding:.45rem .95rem;border-radius:999px;
-  width:fit-content;max-width:100%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.hero-wa-preview{margin:.85rem 0 0}
 
 /* dot nav */
 .dotnav{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:.35rem;

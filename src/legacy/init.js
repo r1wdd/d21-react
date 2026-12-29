@@ -122,14 +122,10 @@ addEventListener("scroll",function(){
     var heroWa = document.getElementById("heroWaOrder");
     if(heroWa && heroWa.dataset.nama){
       heroWa.href = waLink(heroWa.dataset.nama);
-      var hp=document.getElementById("heroWaPreview");
-      if(hp) hp.textContent = teksWa(heroWa.dataset.nama);
     } else if(heroWa) heroWa.href = waLinkUmum();
     document.querySelectorAll(".order-btn.pesan").forEach(function(el){
       if(el.dataset.nama){
         el.href = waLink(el.dataset.nama);
-        var pv=el.closest(".kat").querySelector(".wa-preview");
-        if(pv) pv.textContent = teksWa(el.dataset.nama);
       }
     });
   }
@@ -158,8 +154,6 @@ function heroWaUpdate(){
   heroWa.setAttribute("aria-label","Pesan "+HERO[heroIdx].nama+" via WhatsApp");
   var sm=heroWa.querySelector(".pesan-menu");
   if(sm) sm.textContent=HERO[heroIdx].nama;
-  var hp=document.getElementById("heroWaPreview");
-  if(hp) hp.textContent=teksWa(HERO[heroIdx].nama);
 }
 heroWaUpdate();
 HERO.forEach(function(h,i){
@@ -278,7 +272,6 @@ KATEGORI.forEach(function(k,ki){
             '<img src="'+o.ikon+'" alt="" aria-hidden="true" width="24" height="24"><span>'+o.nama+'</span></a>';
         }).join("")+
       '</div>'+
-      '<p class="wa-preview" aria-hidden="true"></p>'+
     '</div>';
   katWrap.appendChild(sec);
 
@@ -302,7 +295,6 @@ KATEGORI.forEach(function(k,ki){
       pesanEl.href=waLink(m.nama);
       pesanEl.setAttribute("aria-label","Pesan "+m.nama+" via WhatsApp");
       pesanEl.querySelector(".pesan-menu").textContent=m.nama;
-      sec.querySelector(".wa-preview").textContent=teksWa(m.nama);
       plate.classList.remove("swap"); frameEl.classList.remove("swap");
     }
     clearTimeout(swapTimer);
