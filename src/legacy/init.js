@@ -119,7 +119,7 @@ addEventListener("scroll",function(){
        per menit ini menjaga link tetap benar saat jam berganti
        buka↔tutup selagi halaman terbuka. */
     var heroWa = document.getElementById("heroWaOrder");
-    if(heroWa) heroWa.href = waLinkUmum();
+    if(heroWa) heroWa.href = heroWa.dataset.nama ? waLink(heroWa.dataset.nama) : waLinkUmum();
     document.querySelectorAll(".order-btn.pesan").forEach(function(el){
       if(el.dataset.nama) el.href = waLink(el.dataset.nama);
     });
@@ -138,7 +138,17 @@ var HERO = [
 ];
 var heroPlate=document.getElementById("heroPlate"), heroFrame=heroPlate.parentElement.querySelector(".menu-frame-svg"), heroLabel=document.getElementById("heroLabel"),
     heroSmall=document.getElementById("heroLabelSmall"), heroDots=document.getElementById("heroDots"),
-    heroIdx=0, heroTimer=null, heroPause=false;
+    heroIdx=0, heroTimer=null, heroPause=false,
+    heroWa=document.getElementById("heroWaOrder");
+/* Teks Wa Order hero mengikuti menu piring hero yang sedang
+   tampil (autoplay/dot), sama seperti tab varian panel menu. */
+function heroWaUpdate(){
+  if(!heroWa) return;
+  heroWa.dataset.nama=HERO[heroIdx].nama;
+  heroWa.href=waLink(HERO[heroIdx].nama);
+  heroWa.setAttribute("aria-label","Pesan "+HERO[heroIdx].nama+" via WhatsApp");
+}
+heroWaUpdate();
 HERO.forEach(function(h,i){
   var b=document.createElement("button");
   b.setAttribute("aria-label","Tampilkan "+h.nama);
@@ -159,6 +169,7 @@ function heroGo(i){
     heroPlate.src="assets/menu/"+HERO[heroIdx].img+".jpg";
     heroPlate.alt=HERO[heroIdx].nama+" Dapur21";
     heroLabel.textContent=HERO[heroIdx].nama;
+    heroWaUpdate();
     heroSmall.textContent=HERO[heroIdx].tag;
     heroPlate.classList.remove("swap"); heroFrame.classList.remove("swap");
   },260);
