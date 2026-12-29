@@ -8,6 +8,7 @@ export default function Hero() {
         <p className="tag">Hidangan Rumah dengan Kebahagiaan — masakan rumahan segar dari Sukaati, Bandung, dimasak hangat dadakan.</p>
         <div className="hero-cta">
           <a className="btn btn-putih wobbly" href="#menu-ayam">Lihat Menu <span aria-hidden="true">›</span></a>
+          <a className="btn btn-wa wobbly" id="heroWaOrder" href="https://wa.me/6282118634634?text=Halo%20Dapur21%2C%20saya%20mau%20pesan." target="_blank" rel="noopener"><img src="assets/icons/wa.png" alt="" aria-hidden="true" />Wa Order</a>
           <span className="status wobbly" id="statusPill"><span className="dot" aria-hidden="true"></span><span id="statusText">Buka · Ahad – Sabtu</span></span>
         </div>
         <div className="hero-dots" id="heroDots" role="group" aria-label="Pilih menu unggulan"></div>

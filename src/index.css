@@ -22,6 +22,8 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
   text-decoration:none;border:0;transition:transform .25s}
 .btn:hover{transform:rotate(-1.2deg) scale(1.04)}
 .btn-putih{background:#fff;color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn-wa{background:#25d366;color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn-wa img{width:24px;height:24px;flex:none;object-fit:contain}
 .btn-hitam{background:var(--ink);color:#fff}
 .reveal{opacity:0;transform:translateY(calc(34px*var(--amp)));transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1)}
 .reveal.in{opacity:1;transform:none}
@@ -268,12 +270,12 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .kat h2,.kat .sub,.kat .tabs,.kat .nama-script,.kat .desc,.kat .order-row{flex:none}
 .kat h2{font-size:min(clamp(2.7rem,8vw,5.2rem),10svh);margin:0;text-transform:uppercase;font-weight:800;line-height:.95;
   text-shadow:0 6px 0 rgba(0,0,0,.12)}
-.kat .sub{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;opacity:.95;margin:.45rem 0 .9rem}
+.kat .sub{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;opacity:1;margin:.45rem 0 .9rem}
 .tabs{display:flex;gap:.9rem;justify-content:flex-start;overflow-x:auto;width:100%;
   padding:.4rem .4rem .7rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 @media(min-width:900px){.tabs{justify-content:center;overflow:visible;flex-wrap:wrap}}
-.tab{flex:none;display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.32);color:#fff;border:0;
+.tab{flex:none;display:flex;align-items:center;gap:.8rem;background:rgba(0,0,0,.22);color:#fff;border:0;
   padding:.5rem 1.4rem .5rem .5rem;text-align:left;min-height:68px;transition:background .3s,transform .3s}
 .tab-thumb{display:block;width:56px;height:56px;--frame-stroke:1.35}
 .tab img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 8px 16px rgba(0,0,0,.3)}
@@ -543,6 +545,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 @media(max-width:820px){
   :root{--robek-h:28px}
   .hero-grid{grid-template-columns:1fr;padding-top:6.5rem;padding-bottom:8rem;gap:1rem;min-height:0}
+  .hero-cta .btn{padding:.85rem 1.15rem;font-size:1rem}
   .hero-stage{min-height:0;margin-top:1rem}
   .badge-putar{width:104px;height:104px;top:-6%}
   .badge-putar .tengah .hero-logo-svg{width:41px;height:41px}

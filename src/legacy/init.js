@@ -10,7 +10,14 @@ export function initDapur21() {
   gsap.registerPlugin(Observer);
 
 var WA = "6282118634634";
-function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya mau pesan "+nama+".");}
+/* Jam buka Asia/Jakarta 07:00–17:00. Saat tutup tombol order
+   tetap aktif, teks prefill WhatsApp ditambah "untuk besok". */
+function sedangBuka(){
+  var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
+  return jam >= 7 && jam < 17;
+}
+function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya mau pesan "+nama+(sedangBuka()?"":" untuk besok")+".");}
+function waLinkUmum(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya mau pesan"+(sedangBuka()?"":" untuk besok")+".");}
 /* Link toko per kanal, persis dari situs live dapur21 (terverifikasi
    2026-12-27): ShopeeFood shop 20482352, GoFood "Warung Bakci
    Dapur.21" Jl. Sukaati Permai II No. 2, GrabFood r.grab.com.
@@ -26,13 +33,13 @@ var ORDER_KANAL=[
 var IKON_WA="assets/icons/wa.png";
 
 var KATEGORI = [
- {id:"menu-ayam", nama:"Ayam Favorit", wm:"Ayam", warna:"#e8501e", sub:"Best seller dapur kami", menu:[
+ {id:"menu-ayam", nama:"Ayam Favorit", wm:"Ayam", warna:"#c5441a", sub:"Best seller dapur kami", menu:[
    {img:"ayamgp", nama:"Nasi Ayam Geprek", tag:"Favorit No. 1", desc:"Ayam goreng tepung renyah yang digeprek bersama sambal bajak pedas segar dan nasi hangat."},
    {img:"ayambkr", nama:"Nasi Ayam Bakar", tag:"Best Seller", desc:"Ayam ungkep berbumbu rempah yang dibakar dengan olesan kecap manis karamel beraroma bakaran."},
    {img:"ayampyt", nama:"Ayam Penyet", tag:"Sambal Terasi", desc:"Ayam goreng gurih yang dipenyet di atas cobek bersama sambal terasi nikmat dan lalapan segar."},
    {img:"ayamkatsu", nama:"Ayam Katsu", tag:"Renyah & Gurih", desc:"Fillet ayam berbalut tepung roti renyah keemasan, gurih di setiap gigitan."}
  ]},
- {id:"menu-tumis", nama:"Tumis & Sayur", wm:"Tumis", warna:"#5da244", sub:"Segar dari wajan panas", menu:[
+ {id:"menu-tumis", nama:"Tumis & Sayur", wm:"Tumis", warna:"#4a8236", sub:"Segar dari wajan panas", menu:[
    {img:"tumiscm", nama:"Tumis Cumi Cabe Ijo", headline:"Tumis / Cumi", tag:"Best Seller", desc:"Cumi asin empuk ditumis dengan bumbu cabe ijo yang melimpah, pedas gurihnya bikin nambah nasi."},
    {img:"tumiskg", nama:"Tumis Kangkung", tag:"Api Besar", desc:"Cah kangkung segar ditumis api besar bersama bawang putih, cabai, dan saus gurih favorit pelanggan."},
    {img:"tumisbcs", nama:"Tumis Buncis", tag:"Renyah Segar", desc:"Buncis muda renyah ditumis dengan bawang putih harum dan bumbu gurih sederhana khas rumah."},
@@ -44,7 +51,7 @@ var KATEGORI = [
    {img:"bakci", nama:"Bakci", tag:"Bakso Aci", desc:"Bakso aci kenyal dalam kuah pedas gurih khas Dapur21, hangat dan nagih."},
    {img:"pps", nama:"Pepes Ikan", tag:"Daun Pisang", desc:"Ikan berbumbu rempah dibungkus daun pisang lalu dikukus hingga empuk dan harum."}
  ]},
- {id:"menu-spesial", nama:"Spesial Dapur21", wm:"Spesial", warna:"#c77400", sub:"Khas warung kami", menu:[
+ {id:"menu-spesial", nama:"Spesial Dapur21", wm:"Spesial", warna:"#a96300", sub:"Khas warung kami", menu:[
    {img:"ayamkp", nama:"Ayam Kampung", tag:"Bumbu Meresap", desc:"Ayam kampung gurih berbumbu meresap, disajikan komplit dengan lalapan segar."},
    {img:"lele", nama:"Pecel Lele Komplit", tag:"Tahu & Tempe", desc:"Lele goreng gurih dengan sambal, tahu, tempe, dan lalapan — komplit dalam satu piring."},
    {img:"tumispd", nama:"Tumis Peda", tag:"Gurih Pedas", desc:"Ikan peda gurih ditumis bersama irisan cabai, bawang merah, dan tomat yang menggugah selera makan."},
@@ -97,8 +104,7 @@ addEventListener("scroll",function(){
 /* ----- Status buka/tutup (Asia/Jakarta) ----- */
 (function(){
   function perbaruiStatus(){
-    var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
-    var buka = jam >= 7 && jam < 17;
+    var buka = sedangBuka();
     document.getElementById("statusText").textContent = (buka?"Buka":"Tutup") + " · Ahad – Sabtu";
     document.getElementById("statusPill").classList.toggle("tutup",!buka);
     var contactStatus = document.getElementById("contactStatus");
@@ -107,6 +113,16 @@ addEventListener("scroll",function(){
       contactStatusText.textContent = buka ? "Buka" : "Tutup";
       contactStatus.classList.toggle("tutup",!buka);
     }
+    /* Prefill WA ikut jam: tombol hero + Wa Order tiap panel
+       kategori. Panel dibuat setelah status pertama jalan, jadi
+       link panel awalnya benar dari waLink() saat pilih(); update
+       per menit ini menjaga link tetap benar saat jam berganti
+       buka↔tutup selagi halaman terbuka. */
+    var heroWa = document.getElementById("heroWaOrder");
+    if(heroWa) heroWa.href = waLinkUmum();
+    document.querySelectorAll(".order-btn.pesan").forEach(function(el){
+      if(el.dataset.nama) el.href = waLink(el.dataset.nama);
+    });
   }
   perbaruiStatus();
   setInterval(perbaruiStatus,60000);
@@ -257,6 +273,7 @@ KATEGORI.forEach(function(k,ki){
       plate.alt=m.nama+" Dapur21";
       namaEl.textContent=m.headline||m.nama;
       descEl.textContent=m.desc;
+      pesanEl.dataset.nama=m.nama;
       pesanEl.href=waLink(m.nama);
       pesanEl.setAttribute("aria-label","Pesan "+m.nama+" via WhatsApp");
       plate.classList.remove("swap");
