@@ -42,7 +42,7 @@ var KATEGORI = [
  ]},
  {id:"menu-tumis", nama:"Tumis & Sayur", wm:"Tumis", warna:"#4a8236", sub:"Segar dari wajan panas", menu:[
    {img:"tumiscm", nama:"Tumis Cumi Cabe Ijo", headline:"Tumis / Cumi", tag:"Best Seller", desc:"Cumi asin empuk ditumis dengan bumbu cabe ijo yang melimpah, pedas gurihnya bikin nambah nasi."},
-   {img:"tumiskg", nama:"Tumis Kangkung", tag:"Api Besar", desc:"Cah kangkung segar ditumis api besar bersama bawang putih, cabai, dan saus gurih favorit pelanggan."},
+   {img:"tumiskg", nama:"Tumis Kangkung", tag:"Best Seller", desc:"Cah kangkung segar ditumis api besar bersama bawang putih, cabai, dan saus gurih favorit pelanggan."},
    {img:"tumisbcs", nama:"Tumis Buncis", tag:"Renyah Segar", desc:"Buncis muda renyah ditumis dengan bawang putih harum dan bumbu gurih sederhana khas rumah."},
    {img:"tumiskp", nama:"Tumis Kacang Panjang", tag:"Bumbu Rumahan", desc:"Kacang panjang segar ditumis cepat dengan bawang putih, cabai iris, dan bumbu gurih rumahan."}
  ]},
