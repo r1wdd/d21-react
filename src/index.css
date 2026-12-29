@@ -114,7 +114,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
    tidak naik menabrak tombol menu/header; ke bawah tetap terasa. */
 @keyframes bobMobile{0%,100%{transform:translateY(calc(-4px*var(--amp)))}50%{transform:translateY(calc(7px*var(--amp)))}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-label{position:absolute;left:2%;bottom:4%;background:var(--ayam);color:#fff;padding:.8rem 1.4rem;z-index:3;
+.hero-label{position:absolute;left:2%;bottom:4%;background:#cc3f10;color:#fff;padding:.8rem 1.4rem;z-index:3;
   box-shadow:0 14px 28px rgba(0,0,0,.4);transform:rotate(-2deg)}
 .hero-label .script{font-size:1.9rem;line-height:1;display:block}
 .hero-label small{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
@@ -477,7 +477,7 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
 .sosmed svg{width:24px;height:24px;fill:currentColor}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
   border-top:2px solid rgba(255,255,255,.16);padding:1.4rem 0;font-weight:800}
-.foot-row a{color:var(--lime);text-decoration:none}
+.foot-row a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 /* Scroll-to-top melayang: fixed pojok kanan bawah (dot-nav di
    kiri, tidak tabrakan), muncul setelah melewati hero, bob
    naik-turun lembut. Reduced-motion: bob diperkecil via --amp. */
