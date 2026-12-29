@@ -16,8 +16,8 @@ function sedangBuka(){
   var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
   return jam >= 7 && jam < 17;
 }
-function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya mau pesan "+nama+(sedangBuka()?"":" untuk besok")+".");}
-function waLinkUmum(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya mau pesan"+(sedangBuka()?"":" untuk besok")+".");}
+function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya ingin pesan "+nama+(sedangBuka()?"":" untuk besok"));}
+function waLinkUmum(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya ingin pesan"+(sedangBuka()?"":" untuk besok"));}
 /* Link toko per kanal, persis dari situs live dapur21 (terverifikasi
    2026-12-27): ShopeeFood shop 20482352, GoFood "Warung Bakci
    Dapur.21" Jl. Sukaati Permai II No. 2, GrabFood r.grab.com.

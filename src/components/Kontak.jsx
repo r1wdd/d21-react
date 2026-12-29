@@ -24,8 +24,8 @@ export default function Kontak() {
           <h3 className="cond">WhatsApp Pemesanan</h3>
           <p>Siap melayani pesan antar langsung, nasi box, catering maupun tumpeng.</p>
           <div className="wa-row">
-            <a className="wa-btn wobbly" href="https://wa.me/6282118634634?text=Halo%20Dapur21%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">WhatsApp 1</a>
-            <a className="wa-btn wobbly" href="https://wa.me/628172379296?text=Halo%20Dapur21%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">WhatsApp 2</a>
+            <a className="wa-btn wobbly" href="https://wa.me/6282118634634?text=Halo%20Dapur21%2C%20saya%20ingin%20pesan" target="_blank" rel="noopener">WhatsApp 1</a>
+            <a className="wa-btn wobbly" href="https://wa.me/628172379296?text=Halo%20Dapur21%2C%20saya%20ingin%20pesan" target="_blank" rel="noopener">WhatsApp 2</a>
           </div>
         </article>
       </div>
