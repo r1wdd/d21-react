@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { initBotId } from 'botid/client/core';
 import App from './App.jsx';
 import './index.css';
@@ -8,4 +8,11 @@ import './index.css';
 // dan panggil checkBotId() dari 'botid/server' di endpoint tersebut.
 initBotId({ protect: [] });
 
-createRoot(document.getElementById('root')).render(<App />);
+// HTML hasil prerender (build) di-hydrate apa adanya supaya hero
+// yang sudah tampil tidak diganti/kedip; di dev root masih kosong.
+const rootEl = document.getElementById('root');
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(rootEl, <App />);
+} else {
+  createRoot(rootEl).render(<App />);
+}
