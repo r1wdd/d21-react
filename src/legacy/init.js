@@ -32,6 +32,20 @@ var ORDER_KANAL=[
   ikon:"assets/icons/gofood.png"}
 ];
 var IKON_WA="assets/icons/wa.png";
+/* Foto menu dari Cloudinary (cloud hnpdnxrz, folder dapur21/menu),
+   transformasi c_scale + f_auto/q_auto sesuai ukuran tampil
+   mobile/desktop; file lokal di assets/menu tetap jadi fallback
+   bila Cloudinary gagal dimuat. */
+var CLD_MENU="https://res.cloudinary.com/hnpdnxrz/image/upload/";
+function cldMenu(img,w){return CLD_MENU+"c_scale,w_"+w+"/f_auto/q_auto/dapur21/menu/"+img+".jpg";}
+function cldSrcset(img,widths){return widths.map(function(w){return cldMenu(img,w)+" "+w+"w";}).join(", ");}
+function lokalMenu(img){return "assets/menu/"+img+".jpg";}
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.fallback&&t.getAttribute("src")!==t.dataset.fallback){
+    t.removeAttribute("srcset"); t.src=t.dataset.fallback;
+  }
+},true);
 
 var KATEGORI = [
  {id:"menu-ayam", nama:"Ayam Favorit", wm:"Ayam", warna:"#c5441a", sub:"Best seller dapur kami", menu:[
@@ -79,7 +93,7 @@ function menuFrameSVG(){
 /* ----- Mega menu ----- */
 document.getElementById("megaGrid").innerHTML = KATEGORI.map(function(k){
   return '<a class="mega-card" href="#'+k.id+'" style="background:'+k.warna+'">'+
-    '<span class="mega-thumb menu-frame"><img src="assets/menu/'+k.menu[0].img+'.jpg" alt="" loading="lazy">'+menuFrameSVG()+'</span>'+
+    '<span class="mega-thumb menu-frame"><img src="'+cldMenu(k.menu[0].img,192)+'" srcset="'+cldSrcset(k.menu[0].img,[128,192,240])+'" sizes="(max-width: 820px) 84px, 118px" data-fallback="'+lokalMenu(k.menu[0].img)+'" alt="" loading="lazy">'+menuFrameSVG()+'</span>'+
     '<span class="cond">'+k.nama+'</span><small>'+k.menu.length+' menu pilihan</small></a>';
 }).join("");
 
@@ -145,6 +159,11 @@ var heroPlate=document.getElementById("heroPlate"), heroFrame=heroPlate.parentEl
     heroSmall=document.getElementById("heroLabelSmall"), heroDots=document.getElementById("heroDots"),
     heroIdx=0, heroTimer=null, heroPause=false,
     heroWa=document.getElementById("heroWaOrder");
+/* Bila foto hero Cloudinary sudah gagal sebelum init jalan,
+   langsung pakai fallback lokalnya. */
+if(heroPlate.complete&&heroPlate.naturalWidth===0&&heroPlate.dataset.fallback){
+  heroPlate.removeAttribute("srcset"); heroPlate.src=heroPlate.dataset.fallback;
+}
 /* Teks Wa Order hero mengikuti menu piring hero yang sedang
    tampil (autoplay/dot), sama seperti tab varian panel menu. */
 function heroWaUpdate(){
@@ -173,8 +192,9 @@ function heroGo(i){
   heroPlate.classList.add("swap"); heroFrame.classList.add("swap");
   clearTimeout(heroSwapTimer);
   heroSwapTimer=setTimeout(function(){
-    heroPlate.srcset="assets/menu/"+HERO[heroIdx].img+"-480.webp 480w, assets/menu/"+HERO[heroIdx].img+"-640.webp 640w, assets/menu/"+HERO[heroIdx].img+"-800.webp 800w";
-    heroPlate.src="assets/menu/"+HERO[heroIdx].img+".jpg";
+    heroPlate.dataset.fallback=lokalMenu(HERO[heroIdx].img);
+    heroPlate.srcset=cldSrcset(HERO[heroIdx].img,[480,640,800]);
+    heroPlate.src=cldMenu(HERO[heroIdx].img,640);
     heroPlate.alt=HERO[heroIdx].nama+" Dapur21";
     heroLabel.textContent=HERO[heroIdx].nama;
     heroWaUpdate();
@@ -235,7 +255,7 @@ KATEGORI.forEach(function(k,ki){
     return '<button class="tab wobbly" role="tab" id="tab-'+k.id+'-'+mi+'" aria-selected="'+(mi===0)+'" '+
       'aria-controls="panel-'+k.id+'" tabindex="'+(mi===0?0:-1)+'" data-i="'+mi+'" '+
       'aria-label="Lihat menu '+m.nama+'">'+
-      '<span class="tab-thumb menu-frame"><img src="assets/menu/'+m.img+'.jpg" alt="" loading="lazy">'+menuFrameSVG()+'</span><span><b>'+m.nama+'</b><small>'+m.tag+'</small></span></button>';
+      '<span class="tab-thumb menu-frame"><img src="'+cldMenu(m.img,96)+'" srcset="'+cldSrcset(m.img,[64,96,112])+'" sizes="(max-width: 899px) 48px, 56px" data-fallback="'+lokalMenu(m.img)+'" alt="" loading="lazy">'+menuFrameSVG()+'</span><span><b>'+m.nama+'</b><small>'+m.tag+'</small></span></button>';
   }).join("");
   sec.innerHTML=
     (ki===0?"":'<div class="robek" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="robek-shadow"/><path class="robek-path" fill="'+k.warna+'"/></svg></div>')+
@@ -260,7 +280,7 @@ KATEGORI.forEach(function(k,ki){
         katFloatSVG(BAHAN[(ki+1)%6],85,"left:1.5%;bottom:36%;animation-duration:5.7s;animation-delay:-"+(2.6+ki*0.4).toFixed(1)+"s",false,"kf3")+
         katFloatSVG(BAHAN[(ki+4)%6],74,"right:1.5%;bottom:42%;animation-duration:4.7s;animation-delay:-"+(1.9+ki*1.1).toFixed(1)+"s",true,"kf4")+
         katFloatSVG(BAHAN[ki%6],61,"left:27%;bottom:1%;animation-duration:6.1s;animation-delay:-"+(3.4+ki*0.7).toFixed(1)+"s",false,"kf5")+
-        '<div class="plate-wrap menu-frame"><img class="plate" src="assets/menu/'+k.menu[0].img+'.jpg" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
+        '<div class="plate-wrap menu-frame"><img class="plate" src="'+cldMenu(k.menu[0].img,480)+'" srcset="'+cldSrcset(k.menu[0].img,[400,480,800])+'" sizes="(max-width: 899px) 211px, 352px" data-fallback="'+lokalMenu(k.menu[0].img)+'" alt="'+k.menu[0].nama+' Dapur21" loading="lazy">'+menuFrameSVG()+'</div>'+
       '</div>'+
       '<p class="nama-script script"></p><p class="desc"></p>'+
       '<div class="order-row" role="group" aria-label="Pesan '+k.nama+' lewat kanal order">'+
@@ -288,7 +308,9 @@ KATEGORI.forEach(function(k,ki){
     });
     sec.querySelector(".stage").setAttribute("aria-labelledby","tab-"+k.id+"-"+mi);
     function tampil(){
-      plate.src="assets/menu/"+m.img+".jpg";
+      plate.dataset.fallback=lokalMenu(m.img);
+      plate.srcset=cldSrcset(m.img,[400,480,800]);
+      plate.src=cldMenu(m.img,480);
       plate.alt=m.nama+" Dapur21";
       namaEl.textContent=m.headline||m.nama;
       descEl.textContent=m.desc;
