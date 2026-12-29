@@ -173,7 +173,6 @@ function heroGo(i){
   heroPlate.classList.add("swap"); heroFrame.classList.add("swap");
   clearTimeout(heroSwapTimer);
   heroSwapTimer=setTimeout(function(){
-    heroPlate.srcset="assets/menu/"+HERO[heroIdx].img+"-480.webp 480w, assets/menu/"+HERO[heroIdx].img+"-640.webp 640w, assets/menu/"+HERO[heroIdx].img+"-800.webp 800w";
     heroPlate.src="assets/menu/"+HERO[heroIdx].img+".jpg";
     heroPlate.alt=HERO[heroIdx].nama+" Dapur21";
     heroLabel.textContent=HERO[heroIdx].nama;
