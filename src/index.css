@@ -299,6 +299,15 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
   box-shadow:0 38px 64px rgba(0,0,0,.42);transform-origin:center;
   transition:opacity .75s ease-out,transform .75s cubic-bezier(.22,.61,.36,1)}
 .stage .plate.swap{opacity:0;transform:scale(.90);transition-duration:.24s;transition-timing-function:ease-in}
+/* Bingkai circle krem ikut fade+zoom foto (panel menu & hero):
+   transisi sama persis dengan fotonya, scale digabung dengan
+   translate pemusat bingkai. */
+.stage .plate-wrap>.menu-frame-svg{transition:opacity .75s ease-out,transform .75s cubic-bezier(.22,.61,.36,1)}
+.stage .plate-wrap>.menu-frame-svg.swap{opacity:0;transform:translate(-50%,-50%) scale(.90);
+  transition-duration:.24s;transition-timing-function:ease-in}
+.hero-plate-wrap>.menu-frame-svg{transition:opacity .7s ease-out,transform .7s cubic-bezier(.22,.61,.36,1)}
+.hero-plate-wrap>.menu-frame-svg.swap{opacity:0;transform:translate(-50%,-50%) scale(.94);
+  transition-duration:.26s;transition-timing-function:ease-in}
 .stage .float{z-index:1}
 /* Floating tambahan panel kategori: ukuran desktop dari --fs
    (61–85px), mobile dikecilkan ×0,58 (≈35–49px) mengikuti stage
@@ -640,4 +649,6 @@ header.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;transfor
   /* Zoom-in foto menu dilembutkan, tidak dimatikan: scale awal
      .97 (bukan .90/.94), tetap terlihat bergerak masuk. */
   .stage .plate.swap,.hero-plate.swap{transform:scale(.97)}
+  .stage .plate-wrap>.menu-frame-svg.swap,.hero-plate-wrap>.menu-frame-svg.swap{
+    transform:translate(-50%,-50%) scale(.97)}
 }

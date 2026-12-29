@@ -136,7 +136,7 @@ var HERO = [
  {img:"sotoayam", nama:"Nasi Soto Ayam", tag:"Hangat"},
  {img:"ayamkatsu", nama:"Ayam Katsu", tag:"Renyah & Gurih"}
 ];
-var heroPlate=document.getElementById("heroPlate"), heroLabel=document.getElementById("heroLabel"),
+var heroPlate=document.getElementById("heroPlate"), heroFrame=heroPlate.parentElement.querySelector(".menu-frame-svg"), heroLabel=document.getElementById("heroLabel"),
     heroSmall=document.getElementById("heroLabelSmall"), heroDots=document.getElementById("heroDots"),
     heroIdx=0, heroTimer=null, heroPause=false;
 HERO.forEach(function(h,i){
@@ -153,14 +153,14 @@ function heroGo(i){
   /* Foto lama fade/scale-out 260ms, lalu foto baru zoom-in
      .94→1 selama 700ms (CSS .hero-plate). Timer dibersihkan
      supaya klik dot cepat tidak meninggalkan keadaan setengah. */
-  heroPlate.classList.add("swap");
+  heroPlate.classList.add("swap"); heroFrame.classList.add("swap");
   clearTimeout(heroSwapTimer);
   heroSwapTimer=setTimeout(function(){
     heroPlate.src="assets/menu/"+HERO[heroIdx].img+".jpg";
     heroPlate.alt=HERO[heroIdx].nama+" Dapur21";
     heroLabel.textContent=HERO[heroIdx].nama;
     heroSmall.textContent=HERO[heroIdx].tag;
-    heroPlate.classList.remove("swap");
+    heroPlate.classList.remove("swap"); heroFrame.classList.remove("swap");
   },260);
   Array.prototype.forEach.call(heroDots.children,function(d,j){
     d.setAttribute("aria-current", j===heroIdx?"true":"false");});
@@ -257,7 +257,7 @@ KATEGORI.forEach(function(k,ki){
     '</div>';
   katWrap.appendChild(sec);
 
-  var plate=sec.querySelector(".plate"), namaEl=sec.querySelector(".nama-script"),
+  var plate=sec.querySelector(".plate"), frameEl=sec.querySelector(".plate-wrap>.menu-frame-svg"), namaEl=sec.querySelector(".nama-script"),
       descEl=sec.querySelector(".desc"), pesanEl=sec.querySelector(".pesan"),
       tabEls=Array.prototype.slice.call(sec.querySelectorAll(".tab"));
   var swapTimer=null;
@@ -276,7 +276,7 @@ KATEGORI.forEach(function(k,ki){
       pesanEl.dataset.nama=m.nama;
       pesanEl.href=waLink(m.nama);
       pesanEl.setAttribute("aria-label","Pesan "+m.nama+" via WhatsApp");
-      plate.classList.remove("swap");
+      plate.classList.remove("swap"); frameEl.classList.remove("swap");
     }
     clearTimeout(swapTimer);
     if(awal){tampil();}
@@ -285,7 +285,7 @@ KATEGORI.forEach(function(k,ki){
          .90→1 + fade 750ms (CSS .plate); nama/deskripsi/link
          Wa Order berganti bersama fotonya. Ganti tab cepat:
          timer lama dibatalkan, pilihan terakhir yang tampil. */
-      plate.classList.add("swap");
+      plate.classList.add("swap"); frameEl.classList.add("swap");
       swapTimer=setTimeout(tampil,240);
     }
     if(fokus)tabEls[mi].focus();
