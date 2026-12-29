@@ -16,7 +16,8 @@ function sedangBuka(){
   var jam = parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date()),10);
   return jam >= 7 && jam < 17;
 }
-function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya ingin pesan "+nama+(sedangBuka()?"":" untuk besok"));}
+function teksWa(nama){return "Halo Dapur21, saya ingin pesan "+nama+(sedangBuka()?"":" untuk besok");}
+function waLink(nama){return "https://wa.me/"+WA+"?text="+encodeURIComponent(teksWa(nama));}
 function waLinkUmum(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Dapur21, saya ingin pesan"+(sedangBuka()?"":" untuk besok"));}
 /* Link toko per kanal, persis dari situs live dapur21 (terverifikasi
    2026-12-27): ShopeeFood shop 20482352, GoFood "Warung Bakci
@@ -119,9 +120,17 @@ addEventListener("scroll",function(){
        per menit ini menjaga link tetap benar saat jam berganti
        buka↔tutup selagi halaman terbuka. */
     var heroWa = document.getElementById("heroWaOrder");
-    if(heroWa) heroWa.href = heroWa.dataset.nama ? waLink(heroWa.dataset.nama) : waLinkUmum();
+    if(heroWa && heroWa.dataset.nama){
+      heroWa.href = waLink(heroWa.dataset.nama);
+      var hp=document.getElementById("heroWaPreview");
+      if(hp) hp.textContent = teksWa(heroWa.dataset.nama);
+    } else if(heroWa) heroWa.href = waLinkUmum();
     document.querySelectorAll(".order-btn.pesan").forEach(function(el){
-      if(el.dataset.nama) el.href = waLink(el.dataset.nama);
+      if(el.dataset.nama){
+        el.href = waLink(el.dataset.nama);
+        var pv=el.closest(".kat").querySelector(".wa-preview");
+        if(pv) pv.textContent = teksWa(el.dataset.nama);
+      }
     });
   }
   perbaruiStatus();
@@ -147,6 +156,10 @@ function heroWaUpdate(){
   heroWa.dataset.nama=HERO[heroIdx].nama;
   heroWa.href=waLink(HERO[heroIdx].nama);
   heroWa.setAttribute("aria-label","Pesan "+HERO[heroIdx].nama+" via WhatsApp");
+  var sm=heroWa.querySelector(".pesan-menu");
+  if(sm) sm.textContent=HERO[heroIdx].nama;
+  var hp=document.getElementById("heroWaPreview");
+  if(hp) hp.textContent=teksWa(HERO[heroIdx].nama);
 }
 heroWaUpdate();
 HERO.forEach(function(h,i){
@@ -258,13 +271,14 @@ KATEGORI.forEach(function(k,ki){
       '<div class="order-row" role="group" aria-label="Pesan '+k.nama+' lewat kanal order">'+
         '<a class="order-btn wobbly pesan" target="_blank" rel="noopener">'+
           '<img src="'+IKON_WA+'" alt="" aria-hidden="true" width="24" height="24">'+
-          '<span>Wa Order</span></a>'+
+          '<span class="pesan-label"><b>Pesan</b><small class="pesan-menu"></small></span></a>'+
         ORDER_KANAL.map(function(o){
           return '<a class="order-btn wobbly kanal" href="'+o.href+'" target="_blank" rel="noopener" '+
             'aria-label="Pesan di '+o.nama+' — toko Warung Dapur21">'+
             '<img src="'+o.ikon+'" alt="" aria-hidden="true" width="24" height="24"><span>'+o.nama+'</span></a>';
         }).join("")+
       '</div>'+
+      '<p class="wa-preview" aria-hidden="true"></p>'+
     '</div>';
   katWrap.appendChild(sec);
 
@@ -287,6 +301,8 @@ KATEGORI.forEach(function(k,ki){
       pesanEl.dataset.nama=m.nama;
       pesanEl.href=waLink(m.nama);
       pesanEl.setAttribute("aria-label","Pesan "+m.nama+" via WhatsApp");
+      pesanEl.querySelector(".pesan-menu").textContent=m.nama;
+      sec.querySelector(".wa-preview").textContent=teksWa(m.nama);
       plate.classList.remove("swap"); frameEl.classList.remove("swap");
     }
     clearTimeout(swapTimer);
